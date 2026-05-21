@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+:root {
+  --background: #050816;
+  --foreground: #E5E7EB;
+
+  --color-bg: #050816;
+  --color-surface: #0B1120;
+  --color-surface-2: #111827;
+
+  --color-blue: #2563EB;
+  --color-cyan: #06B6D4;
+  --color-green: #10B981;
+  --color-mint: #34D399;
+
+  --color-text: #E5E7EB;
+  --color-muted: #64748B;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+}
+
+@theme {
+  --color-bg: #050816;
+  --color-surface: #0B1120;
+  --color-surface-2: #111827;
+
+  --color-blue: #2563EB;
+  --color-cyan: #06B6D4;
+  --color-green: #10B981;
+  --color-mint: #34D399;
+
+  --color-text: #E5E7EB;
+  --color-muted: #64748B;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  
+  --font-figtree: var(--font-figtree), sans-serif;
+  --font-sans: var(--font-figtree), sans-serif;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-figtree), sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism Styles */
+.glass-panel {
+  background: rgba(11, 17, 32, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-card {
+  background: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Soft pulse effects */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.8;
+  }
+  80%, 100% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.radar-pulse {
+  position: relative;
+}
+
+.radar-pulse::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--color-mint);
+  border-radius: 50%;
+  animation: pulse-ring 2.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+  pointer-events: none;
+}
